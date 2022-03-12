@@ -13,7 +13,7 @@
     </style>
 </head>
 <body>
-    <h1 style="text-align: center">Hello and welcome to my site!</h1>
+    <h1 style="text-align: center">Welcome to my site!</h1>
     <div class="linksDiv">
         <h2>Do you have an account ?</h2>
         <a href="logPage.php">Yes</a><br>
