@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Register</title>
+    <title>Register Page</title>
 </head>
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Goldman&family=Press+Start+2P&family=Quicksand:wght@300;400&display=swap');
