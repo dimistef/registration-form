@@ -35,7 +35,7 @@
               
         <input type="submit" value="Login">
       </form>
-      <h2>Sooo you don't have an account? Don't liet to me, my friend!</h2>
+      <h2>Sooo you don't have an account? Don't lie to me, my friend!</h2>
       <a style="text-decoration:none" href="regPage.php">Register</a><br><br>
       <?php
         if (isset($_SESSION["loginError"])) {
