@@ -43,7 +43,7 @@
 
             $stmt= $conn->prepare($sql);
             $stmt->execute([$regName, $regPass, $regMail]);
-            header("Location: homePage.php");
+            header("Location: logPage.php");
             die();  
         } catch(PDOException $e) {
             echo "Connection failed: " . $e->getMessage();

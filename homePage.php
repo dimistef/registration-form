@@ -23,7 +23,7 @@
     
     <?php
         if (isset($_SESSION["loginSuccess"])) {
-            echo "<p style='color:green'> Login successfull! </p>";
+            echo "<p style='color:green; text-align: center'> Login successfull! </p>";
         }   
         unset($_SESSION["loginSuccess"]);  
     ?>
