@@ -8,9 +8,11 @@
   <style>
     table, td, th {
       border: 1px solid black;
+      margin-left: auto;
+      margin-right: auto;
     }
     table {
-      width: 20%;
+      width: 30%;
     }
   </style>
 </head>
@@ -32,32 +34,40 @@
         $table = "<table>";
         $table .=      "<thead>";
         $table .=           "<tr>";
+        $table .=               "<th>ID</th>";
         $table .=               "<th>Username</th>";
         $table .=               "<th>Email</th>";
         $table .=               "<th>Password</th>";
+        $table .=               "<th>Delete</th>";
         $table .=           "</tr>";
         $table .=      "</thead>";
-        $table .=      "<tbody>";
+        $table .=      "<tbody>";      
 
-        for($i = 0; $i < count($data); $i++) {
+      for($i = 0; $i < count($data); $i++) {
           $currentRow = $data[$i];
+          $id = $currentRow["id"];
           $username = $currentRow["username"];
           $email = $currentRow["email"];
           $password = $currentRow["pass"];
+          $delButton = "<form method='post' action='delProcess.php'><input type='submit' value='Delete' name=delButton>
+          <input type='hidden' id='delID' name='delID' value=". $id ."></input></form>";
 
           $table .=         "<tr>";
+          $table .=             "<td style='text-align: center'>" . $id . "</td>";
           $table .=             "<td>" . $username . "</td>";
           $table .=             "<td>" . $email . "</td>";
           $table .=             "<td>" . $password . "</td>";
+          $table .=             "<td>" . $delButton . "</td>";
           $table .=         "</tr>";
         }
-        
+
         $table .=     "</tbody>";
         $table .= "</table>";
         echo $table;
     } catch(PDOException $e) {
         echo "Connection failed: ". $e -> getMessAge();
     }
-?> 
+?>
+
 </body>
 </html>
