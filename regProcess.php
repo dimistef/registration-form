@@ -35,14 +35,14 @@
         $dbPassword = "";
 
         try {
-            $conn = new PDO("mysql:host=$servername;dbname=registrationform", $dbusername, $dbPassword);
+            $conn = new PDO("mysql:host=$servername;dbname=register", $dbusername, $dbPassword);
 
             $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-            $sql = "INSERT INTO userinfo (`username`,`pass`,`email`) VALUES (?,?,?)";
+            $sql = "INSERT INTO users (`username`,`email`,`password`) VALUES (?,?,?)";
 
             $stmt= $conn->prepare($sql);
-            $stmt->execute([$regName, $regPass, $regMail]);
+            $stmt->execute([$regName, $regMail, $regPass]);
             header("Location: logPage.php");
             die();  
         } catch(PDOException $e) {

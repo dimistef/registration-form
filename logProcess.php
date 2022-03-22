@@ -15,9 +15,9 @@
     $password = "";
 
     try {
-        $connection = new PDO("mysql:host=$servername;dbname=registrationform",$username,$password);
+        $connection = new PDO("mysql:host=$servername;dbname=register",$username,$password);
         $connection -> setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
-        $PDOstatement = $connection->prepare("SELECT * FROM userinfo");
+        $PDOstatement = $connection->prepare("SELECT * FROM users");
         $PDOstatement -> execute();
 
         $PDOstatement -> setFetchMode(PDO::FETCH_ASSOC);
@@ -27,11 +27,13 @@
             $currentRow = $data[$i];
             $username = $currentRow["username"];
             $email = $currentRow["email"];
-            $password = $currentRow["pass"];
+            $password = $currentRow["password"];
 
             if ($logName == $username && $logMail == $email && $logPass == $password) {
                 unset($_SESSION["loginSuccess"]);
                 $_SESSION["loginSuccess"] = "loginSuccess";
+                unset($_SESSION["username"]);
+                $_SESSION["username"] = $username;
                 header("Location: homePage.php");
                 die();
             }

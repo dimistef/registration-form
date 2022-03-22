@@ -6,24 +6,12 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-wIDth, initial-scale=1.0">
   <title>Login Page</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Goldman&family=Press+Start+2P&family=Quicksand:wght@300;400&display=swap');
-
-    .login {
-      text-align: center;
-      font-family: 'Quicksand', sans-serif;
-    }
-    
-    input[type="text"], input[type="password"], input[type="submit"]{
-        text-align: center;
-        font-family: 'Quicksand', sans-serif;
-    }
-  </style>
+  <link rel="stylesheet" type="text/css" href="styles/logPage.css">
 </head>
 <body>
     <div class="login">
       <h1>Login</h1>
-      <form method="get" action="logProcess.php">
+      <form method="get" action="logProcess.php" autocomplete="off">
         <label for="username">Username</label><br>
         <input type="text" name="username"><br><br>
               

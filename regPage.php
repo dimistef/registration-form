@@ -4,25 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <title>Register Page</title>
+    <link rel="stylesheet" type="text/css" href="styles/regPage.css">
 </head>
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Goldman&family=Press+Start+2P&family=Quicksand:wght@300;400&display=swap');
-    
-    .register {
-        text-align: center;
-        font-family: 'Quicksand', sans-serif;
-    }
-
-    input[type="text"], input[type="password"], input[type="submit"]{
-        text-align: center;
-        font-family: 'Quicksand', sans-serif;
-    }
-</style>
 <body>
     <div class="register">
         <h1>Register</h1>
         <h2>Welcome my friend!</h2>
-        <form method="get" action="regProcess.php">
+        <form method="get" action="regProcess.php" autocomplete="off">
             <label for="username">Username</label><br>
             <input type="text" name="username" >
             <br><br>

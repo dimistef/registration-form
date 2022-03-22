@@ -4,12 +4,12 @@
     $password = "";
 
     try {
-        $conn = new PDO("mysql:host=$servername;dbname=registrationform", $username, $password);
+        $conn = new PDO("mysql:host=$servername;dbname=register", $username, $password);
         // set the PDO error mode to exception
         $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         // sql to delete a record
-        $sql = "DELETE FROM userinfo WHERE id='" . $_POST["delID"] . "'";
+        $sql = "DELETE FROM users WHERE id='" . $_POST["delID"] . "'";
 
         // use exec() because no results are returned
         $conn->exec($sql);

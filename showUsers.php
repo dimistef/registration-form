@@ -23,9 +23,9 @@
     $username = "root";
     $password = "";
     try {
-        $connection = new PDO("mysql:host=$servername;dbname=registrationform",$username,$password);
+        $connection = new PDO("mysql:host=$servername;dbname=register",$username,$password);
         $connection -> setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
-        $PDOstatement = $connection->prepare("SELECT * FROM userinfo");
+        $PDOstatement = $connection->prepare("SELECT * FROM users");
         $PDOstatement -> execute();
 
         $PDOstatement -> setFetchMode(PDO::FETCH_ASSOC);
@@ -48,7 +48,7 @@
           $id = $currentRow["id"];
           $username = $currentRow["username"];
           $email = $currentRow["email"];
-          $password = $currentRow["pass"];
+          $password = $currentRow["password"];
           $delButton = "<form method='post' action='delProcess.php'><input type='submit' value='Delete' name=delButton>
           <input type='hidden' id='delID' name='delID' value=". $id ."></input></form>";
 
